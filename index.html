@@ -1,0 +1,714 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escape game Horizon</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Verdana, Arial, sans-serif;
+    background: #f0f5f9;
+    color: #23465e;
+    margin: 0;
+}
+
+/* EN-TÊTE */
+
+header {
+    background: #e1edf5;
+    padding: 25px;
+    text-align: center;
+}
+
+.coffre {
+    width: 380px;
+    max-width: 100%;
+    border-radius: 15px;
+}
+
+h1 {
+    font-size: 36px;
+    margin: 15px 0 8px;
+}
+
+header p {
+    font-size: 18px;
+}
+
+/* CONTENU */
+
+main {
+    max-width: 1050px;
+    margin: auto;
+    padding: 25px;
+}
+
+.intro {
+    background: white;
+    padding: 22px;
+    border-radius: 15px;
+    text-align: center;
+    line-height: 1.7;
+}
+
+/* PROGRESSION */
+
+.progression {
+    text-align: center;
+    margin: 25px 0;
+}
+
+.barre {
+    height: 18px;
+    background: #dce5eb;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 12px;
+}
+
+#progression {
+    width: 0%;
+    height: 100%;
+    background: #35a574;
+    transition: width 0.4s;
+}
+
+/* ÉNIGMES */
+
+.grille {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.enigme {
+    background: white;
+    border-radius: 15px;
+    padding: 22px;
+    border-top: 9px solid var(--couleur);
+    box-shadow: 0 4px 12px #dce5eb;
+    display: flex;
+    flex-direction: column;
+}
+
+.enigme h2 {
+    font-size: 21px;
+    margin-top: 0;
+}
+
+.enigme p {
+    line-height: 1.6;
+}
+
+.enigme img {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+
+.violet { --couleur: #401981; }
+.jaune  { --couleur: #ffdf58; }
+.rose   { --couleur: #fa5bb9; }
+.vert   { --couleur: #baff70; }
+.bleu   { --couleur: #5066ef; }
+.orange { --couleur: #ff9149; }
+
+.type {
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: #667887;
+}
+
+/* BOUTONS */
+
+button, .bouton {
+    display: block;
+    font-family: inherit;
+    font-size: 16px;
+    text-align: center;
+    text-decoration: none;
+    background: #235c91;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 14px;
+    margin-top: 12px;
+    cursor: pointer;
+}
+
+button:hover, .bouton:hover {
+    background: #19456e;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+    outline: 4px solid #e8ad00;
+    outline-offset: 3px;
+}
+
+.validation {
+    background: #eaf2f7;
+    color: #23465e;
+    border: 1px solid #b8cbd8;
+    margin-top: auto;
+}
+
+.validation:hover {
+    background: #d7e7ef;
+}
+
+.validation.reussie {
+    background: #27885b;
+    color: white;
+}
+
+/* ADDITION FINALE */
+
+.finale {
+    margin-top: 35px;
+    padding: 25px;
+    background: #eafcf9;
+    border-radius: 18px;
+    text-align: center;
+}
+
+.addition {
+    width: 100%;
+    max-width: 340px;
+    margin: 25px auto;
+}
+
+.ligne {
+    display: grid;
+    grid-template-columns: 35px repeat(3, 1fr);
+    gap: 12px;
+    align-items: center;
+    margin: 12px 0;
+}
+
+.rond {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: none;
+    background: var(--couleur);
+    font-size: 34px;
+    font-weight: bold;
+    text-align: center;
+    color: #172332;
+    min-width: 0;
+}
+
+.rond.violet,
+.rond.bleu {
+    color: white;
+}
+
+.plus {
+    font-size: 36px;
+    font-weight: bold;
+}
+
+.trait {
+    border-top: 3px solid #222;
+    margin-left: 35px;
+}
+
+.resultat {
+    width: 100%;
+    aspect-ratio: 1.2;
+    border: 1px solid #aeb8bf;
+    border-radius: 10px;
+    background: #dedede;
+    text-align: center;
+    font-size: 32px;
+    font-weight: bold;
+    min-width: 0;
+}
+
+#message {
+    font-size: 22px;
+    font-weight: bold;
+    line-height: 1.6;
+    margin-top: 20px;
+}
+
+#ouvrir {
+    background: #27885b;
+    margin: 20px auto;
+    padding: 16px 30px;
+}
+
+#ouvrir:disabled {
+    background: #a4b4bd;
+    cursor: not-allowed;
+}
+
+#reset {
+    margin: 25px auto;
+    background: #667887;
+    font-size: 14px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #667887;
+}
+
+/* TÉLÉPHONE ET TABLETTE */
+
+@media (max-width: 650px) {
+    .grille {
+        grid-template-columns: 1fr;
+    }
+
+    main {
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    .ligne {
+        gap: 8px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <img src="malle.jpg"
+         class="coffre"
+         alt="Malle mystérieuse fermée par des chaînes">
+
+    <h1>ESCAPE GAME HORIZON</h1>
+    <p>L'affaire de la malle secrète</p>
+</header>
+
+<main>
+
+<div class="intro">
+    <h2>Votre mission</h2>
+
+    Une malle mystérieuse a été retrouvée.<br>
+    Pour l'ouvrir, vous devez réussir les six énigmes.<br><br>
+
+    Chaque énigme réussie vous permettra
+    de gagner un chiffre de couleur.<br>
+
+    Retrouvez les six chiffres et calculez
+    le code du cadenas !
+</div>
+
+<div class="progression">
+    <strong id="compteur">
+        0 / 6 énigmes réussies
+    </strong>
+
+    <div class="barre">
+        <div id="progression"></div>
+    </div>
+</div>
+
+<div class="grille">
+
+    <!-- ÉNIGME 1 -->
+
+    <section class="enigme violet">
+        <span class="type">MISSION SUR PAPIER</span>
+
+        <h2>1. Le ticket de caisse</h2>
+
+        <p style="font-size:55px;text-align:center">
+            🧾
+        </p>
+
+        <p>
+            Retrouvez le prix manquant
+            sur le ticket de caisse.
+        </p>
+
+        <button class="validation"
+                onclick="valider(0,this)">
+            Mission réussie
+        </button>
+    </section>
+
+    <!-- ÉNIGME 2 -->
+
+    <section class="enigme jaune">
+        <span class="type">MISSION EN LIGNE</span>
+
+        <h2>2. Le code de César</h2>
+
+        <img src="cesar.png"
+             alt="Roue de décodage de César">
+
+        <p>
+            Utilisez la roue de César
+            pour décoder le message secret.
+        </p>
+
+        <p style="font-weight:bold;text-align:center">
+            EUDYR WX DV GHFK LIIUH
+            <br>
+            OH FRGH FHVDU
+        </p>
+
+        <a class="bouton"
+           href="cesar.html"
+           target="_blank"
+           rel="noopener">
+            Ouvrir la roue de César
+        </a>
+
+        <button class="validation"
+                onclick="valider(1,this)">
+            Mission réussie
+        </button>
+    </section>
+
+    <!-- ÉNIGME 3 -->
+
+    <section class="enigme rose">
+        <span class="type">MISSION SUR PAPIER</span>
+
+        <h2>3. Le train du suspect</h2>
+
+        <p style="font-size:55px;text-align:center">
+            🚆
+        </p>
+
+        <p>
+            Observez les horaires et utilisez
+            les indices pour retrouver
+            le train du suspect.
+        </p>
+
+        <button class="validation"
+                onclick="valider(2,this)">
+            Mission réussie
+        </button>
+    </section>
+
+    <!-- ÉNIGME 4 -->
+
+    <section class="enigme vert">
+        <span class="type">MISSION EN LIGNE</span>
+
+        <h2>4. Dogbot Adventure</h2>
+
+        <img src="dogbot.png"
+             alt="Dogbot Adventure niveau Expert">
+
+        <p>
+            Guidez Dogbot jusqu'au sac à dos
+            en évitant les obstacles.
+        </p>
+
+        <p><strong>Niveau Expert</strong></p>
+
+        <a class="bouton"
+           href="dogbot.html"
+           target="_blank"
+           rel="noopener">
+            Jouer à Dogbot
+        </a>
+
+        <button class="validation"
+                onclick="valider(3,this)">
+            Mission réussie
+        </button>
+    </section>
+
+    <!-- ÉNIGME 5 -->
+
+    <section class="enigme bleu">
+        <span class="type">MISSION SUR PAPIER</span>
+
+        <h2>5. Les défis mathématiques</h2>
+
+        <p style="font-size:45px;text-align:center">
+            ✏️ 🔢 🔑
+        </p>
+
+        <p>Résolvez les trois défis :</p>
+
+        <ul style="line-height:2">
+            <li>La valeur des objets.</li>
+            <li>Le quadrillage à colorier.</li>
+            <li>La clé mystérieuse.</li>
+        </ul>
+
+        <button class="validation"
+                onclick="valider(4,this)">
+            Les trois défis sont réussis
+        </button>
+    </section>
+
+    <!-- ÉNIGME 6 -->
+
+    <section class="enigme orange">
+        <span class="type">MISSION SUR PAPIER</span>
+
+        <h2>6. L'enquête des suspects</h2>
+
+        <img src="suspects.png"
+             alt="Photographies des huit suspects">
+
+        <p>
+            Observez les huit suspects.
+            Utilisez les six indices
+            pour identifier le bon personnage.
+        </p>
+
+        <button class="validation"
+                onclick="valider(5,this)">
+            Mission réussie
+        </button>
+    </section>
+
+</div>
+
+<!-- ÉPREUVE FINALE -->
+
+<section class="finale">
+
+    <h2>🔐 La mission finale</h2>
+
+    <p>
+        Placez les chiffres dans les ronds
+        de la bonne couleur.
+    </p>
+
+    <p>
+        Effectuez l'addition pour trouver
+        le code du cadenas.
+    </p>
+
+    <div class="addition">
+
+        <div class="ligne">
+            <span></span>
+
+            <input class="rond violet"
+                   id="c1"
+                   aria-label="Chiffre violet"
+                   inputmode="numeric"
+                   maxlength="1">
+
+            <input class="rond jaune"
+                   id="c2"
+                   aria-label="Chiffre jaune"
+                   inputmode="numeric"
+                   maxlength="1">
+
+            <input class="rond rose"
+                   id="c3"
+                   aria-label="Chiffre rose"
+                   inputmode="numeric"
+                   maxlength="1">
+        </div>
+
+        <div class="ligne">
+            <span class="plus">+</span>
+
+            <input class="rond vert"
+                   id="c4"
+                   aria-label="Chiffre vert"
+                   inputmode="numeric"
+                   maxlength="1">
+
+            <input class="rond bleu"
+                   id="c5"
+                   aria-label="Chiffre bleu"
+                   inputmode="numeric"
+                   maxlength="1">
+
+            <input class="rond orange"
+                   id="c6"
+                   aria-label="Chiffre orange"
+                   inputmode="numeric"
+                   maxlength="1">
+        </div>
+
+        <div class="trait"></div>
+
+        <div class="ligne">
+            <span></span>
+
+            <input class="resultat"
+                   id="r1"
+                   aria-label="Centaines du résultat"
+                   inputmode="numeric"
+                   maxlength="1">
+
+            <input class="resultat"
+                   id="r2"
+                   aria-label="Dizaines du résultat"
+                   inputmode="numeric"
+                   maxlength="1">
+
+            <input class="resultat"
+                   id="r3"
+                   aria-label="Unités du résultat"
+                   inputmode="numeric"
+                   maxlength="1">
+        </div>
+
+    </div>
+
+    <button id="ouvrir"
+            onclick="verifier()"
+            disabled>
+        🔒 Vérifier le code
+    </button>
+
+    <div id="message" aria-live="polite"></div>
+
+</section>
+
+<button id="reset" onclick="reinitialiser()">
+    Recommencer l'escape game
+</button>
+
+</main>
+
+<footer>
+    HORIZON — Escape game
+</footer>
+
+<script>
+
+let missions = [
+    false, false, false,
+    false, false, false
+];
+
+function valider(numero, bouton) {
+
+    missions[numero] = !missions[numero];
+
+    bouton.classList.toggle(
+        "reussie", missions[numero]
+    );
+
+    bouton.textContent = missions[numero]
+        ? "✓ Mission réussie"
+        : numero === 4
+            ? "Les trois défis sont réussis"
+            : "Mission réussie";
+
+    actualiser();
+}
+
+function actualiser() {
+
+    const total = missions.filter(Boolean).length;
+
+    document.getElementById("compteur")
+        .textContent = total + " / 6 énigmes réussies";
+
+    document.getElementById("progression")
+        .style.width = (total / 6 * 100) + "%";
+
+    document.getElementById("ouvrir")
+        .disabled = total !== 6;
+}
+
+document.querySelectorAll("input").forEach(input => {
+
+    input.addEventListener("input", () => {
+
+        input.value = input.value
+            .replace(/[^0-9]/g, "")
+            .slice(0, 1);
+
+        document.getElementById("message")
+            .textContent = "";
+    });
+
+});
+
+function verifier() {
+
+    if (!missions.every(Boolean)) return;
+
+    const chiffres = [];
+
+    for (let i = 1; i <= 6; i++) {
+        chiffres.push(
+            document.getElementById("c" + i).value
+        );
+    }
+
+    const resultat = [];
+
+    for (let i = 1; i <= 3; i++) {
+        resultat.push(
+            document.getElementById("r" + i).value
+        );
+    }
+
+    const message = document.getElementById("message");
+
+    if ([...chiffres, ...resultat].includes("")) {
+
+        message.style.color = "#a36b00";
+        message.textContent =
+            "Complétez toutes les cases.";
+        return;
+    }
+
+    if (chiffres.join("") !== "234513") {
+
+        message.style.color = "#b54736";
+        message.textContent =
+            "Vérifiez les chiffres et leurs couleurs.";
+        return;
+    }
+
+    if (resultat.join("") === "747") {
+
+        message.style.color = "#27885b";
+
+        message.innerHTML =
+            "🎉 BRAVO ! 🎉<br>" +
+            "Vous avez réussi votre mission !<br>" +
+            "Vous pouvez ouvrir la malle !";
+
+        document.getElementById("ouvrir")
+            .textContent = "🔓 Code correct !";
+
+    } else {
+
+        message.style.color = "#b54736";
+        message.textContent =
+            "Vérifiez votre addition et réessayez.";
+    }
+}
+
+function reinitialiser() {
+
+    if (confirm("Recommencer toutes les missions ?")) {
+        location.reload();
+    }
+}
+
+</script>
+
+</body>
+</html>
